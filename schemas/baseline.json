@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/baseline.json",
+  "title": "skillprobe 基线快照",
+  "type": "object",
+  "required": [
+    "label",
+    "digest",
+    "pass_rate"
+  ],
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "pass_rate": {
+      "type": "number"
+    },
+    "created": {
+      "type": "string"
+    },
+    "case_verdicts": {
+      "type": "object"
+    },
+    "skill_digests": {
+      "type": "object"
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}

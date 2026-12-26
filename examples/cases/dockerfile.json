@@ -1,0 +1,34 @@
+{
+  "skill": "dockerfile",
+  "description": "编写与优化 Dockerfile：多阶段构建、层缓存利用、非 root 运行、镜像瘦身",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c063",
+      "query": "写个 Dockerfile，多阶段构建",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c064",
+      "query": "镜像太大怎么瘦身，优化 dockerfile",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c065",
+      "query": "optimize this dockerfile for layer cache",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "en"
+      ]
+    }
+  ]
+}

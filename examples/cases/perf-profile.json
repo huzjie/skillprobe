@@ -1,0 +1,34 @@
+{
+  "skill": "perf-profile",
+  "description": "性能剖析：找热点函数、分析火焰图与耗时分布，给出可验证的优化优先级",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c069",
+      "query": "程序太慢了怎么优化，性能剖析怎么做",
+      "difficulty": "easy",
+      "tags": [
+        "code",
+        "zh"
+      ]
+    },
+    {
+      "id": "c070",
+      "query": "火焰图怎么看，怎么找热点函数",
+      "difficulty": "normal",
+      "tags": [
+        "code",
+        "zh"
+      ]
+    },
+    {
+      "id": "c071",
+      "query": "profile this function and find the slow path",
+      "difficulty": "normal",
+      "tags": [
+        "code",
+        "en"
+      ]
+    }
+  ]
+}

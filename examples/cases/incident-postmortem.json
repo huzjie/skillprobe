@@ -1,0 +1,34 @@
+{
+  "skill": "incident-postmortem",
+  "description": "故障复盘：按时间线还原事件、区分直接原因与根因、给改进项与复盘结论",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c082",
+      "query": "写这次故障的复盘，区分根因和时间线",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c083",
+      "query": "incident postmortem 怎么写改进项",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c095",
+      "query": "复盘里怎么区分直接原因和根本原因",
+      "difficulty": "hard",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    }
+  ]
+}

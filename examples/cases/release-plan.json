@@ -1,0 +1,34 @@
+{
+  "skill": "release-plan",
+  "description": "制定发布计划：灰度批次、回滚点、验证清单与风险预案，按依赖排期",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c084",
+      "query": "排一下发布计划，灰度批次怎么安排",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c085",
+      "query": "release plan 上线步骤和回滚点怎么写",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c096",
+      "query": "上线分几批放量，每批的回滚点怎么定",
+      "difficulty": "hard",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    }
+  ]
+}

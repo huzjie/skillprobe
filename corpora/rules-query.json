@@ -1,0 +1,5 @@
+[
+  {"id": "Q-001", "kind": "must_contain", "value": ["pdf", "sql", "翻译", "审计", "发布", "api", "清洗"], "message": "查询必须带可路由信号（否则用例本身无效）", "severity": "warn", "scope": "query"},
+  {"id": "Q-002", "kind": "min_len", "value": 4, "message": "查询过短", "severity": "fail", "scope": "query"},
+  {"id": "Q-003", "kind": "not_regex", "value": "^\\s*$", "message": "查询不能全空白", "severity": "fail", "scope": "query"}
+]

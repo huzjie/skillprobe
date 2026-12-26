@@ -1,0 +1,34 @@
+{
+  "skill": "excel-formula",
+  "description": "Excel 公式与数据处理：构造公式、解释公式含义、透视表与条件格式思路",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c074",
+      "query": "写个 excel 公式统计汇总",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c075",
+      "query": "vlookup 怎么用，这个公式什么意思",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c091",
+      "query": "excel 里用 sumifs 做多条件汇总怎么写",
+      "difficulty": "hard",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    }
+  ]
+}

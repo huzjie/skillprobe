@@ -1,0 +1,16 @@
+{
+  "name": "strict",
+  "description": "严格档：全量用例 + 响应/查询双向规则 + 必须带基线",
+  "skills": "skills",
+  "cases": "corpora/cases.jsonl",
+  "rules": "corpora/rules-response.json",
+  "policy": {
+    "min_pass_rate": 0.95,
+    "allow_new_failures": false,
+    "require_baseline": true,
+    "tolerance": 0.0
+  },
+  "journal": "data/journal.jsonl",
+  "out": "data/out",
+  "label": "strict"
+}

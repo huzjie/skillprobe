@@ -1,0 +1,34 @@
+{
+  "skill": "openapi-doc",
+  "description": "根据接口代码生成 OpenAPI / Swagger 描述，补全请求响应示例与错误码说明",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c072",
+      "query": "生成 openapi 文档，补全响应示例",
+      "difficulty": "easy",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c073",
+      "query": "写个 swagger 描述，接口文档怎么生成",
+      "difficulty": "normal",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c090",
+      "query": "这块接口文档的响应示例怎么补全",
+      "difficulty": "hard",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    }
+  ]
+}

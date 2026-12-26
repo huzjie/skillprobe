@@ -1,0 +1,16 @@
+{
+  "name": "smoke",
+  "description": "冒烟档：5 条代表用例 + 严格门槛，适合 pre-commit",
+  "skills": "skills",
+  "cases": "corpora/cases.jsonl",
+  "rules": "corpora/rules-response.json",
+  "policy": {
+    "min_pass_rate": 0.8,
+    "allow_new_failures": false,
+    "require_baseline": false,
+    "tolerance": 0.0
+  },
+  "journal": "data/journal.jsonl",
+  "out": "data/out",
+  "label": "smoke"
+}

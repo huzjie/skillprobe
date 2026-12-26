@@ -1,0 +1,22 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: compileall (语法检查，不依赖任何 linter)
+        run: python -m compileall -q skillprobe tests tools examples scripts
+      - name: 无第三方依赖复检
+        run: python tools/check_deps.py
+      - name: 分层单向复检
+        run: python tools/check_layers.py

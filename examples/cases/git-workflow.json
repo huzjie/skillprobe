@@ -1,0 +1,34 @@
+{
+  "skill": "git-workflow",
+  "description": "Git 操作与协作：分支策略、冲突解决、rebase 与 squash、回滚与找回提交",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c066",
+      "query": "git rebase 冲突怎么解",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c067",
+      "query": "怎么回滚提交，reset 还是 revert",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c068",
+      "query": "cherry-pick 怎么用，分支合并策略是什么",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    }
+  ]
+}

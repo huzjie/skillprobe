@@ -1,0 +1,27 @@
+# docker compose -f deploy/docker/docker-compose.yml up -d
+services:
+  skillprobe:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: skillprobe:1.0.0
+    container_name: skillprobe
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - skillprobe-data:/var/lib/skillprobe
+      - ../../skills:/app/skills:ro
+      - ../../corpora:/app/corpora:ro
+      - ../../configs:/app/configs:ro
+    environment:
+      SKILLPROBE_WORKSPACE: /var/lib/skillprobe
+    command: ["serve", "--port", "8765", "--workspace", "/var/lib/skillprobe"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/healthz').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  skillprobe-data:

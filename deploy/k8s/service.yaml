@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: skillprobe
+  namespace: skillprobe
+  labels:
+    app.kubernetes.io/name: skillprobe
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: skillprobe
+  ports:
+    - name: http
+      port: 8765
+      targetPort: http

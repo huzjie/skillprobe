@@ -1,0 +1,13 @@
+apiVersion: v2
+name: skillprobe
+description: Agent Skill regression evaluation and release gate engine
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - agent-skills
+  - evaluation
+  - release-gate
+  - llm-evals
+maintainers:
+  - name: skillprobe contributors

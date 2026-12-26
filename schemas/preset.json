@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/preset.json",
+  "title": "skillprobe 配置预设",
+  "type": "object",
+  "required": ["name", "skills", "policy"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "skills": {"type": "string", "description": "技能目录（含 SKILL.md）"},
+    "cases": {"type": "string", "description": "用例文件 .json/.jsonl"},
+    "rules": {"type": "string", "description": "规则文件 .json，可为空"},
+    "policy": {
+      "type": "object",
+      "required": ["min_pass_rate"],
+      "properties": {
+        "min_pass_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "allow_new_failures": {"type": "boolean"},
+        "require_baseline": {"type": "boolean"},
+        "tolerance": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "journal": {"type": "string"},
+    "out": {"type": "string"},
+    "label": {"type": "string"},
+    "baseline": {"type": ["string", "null"]}
+  }
+}

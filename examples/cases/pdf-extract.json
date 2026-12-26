@@ -1,0 +1,70 @@
+{
+  "skill": "pdf-extract",
+  "description": "从 PDF 文档里提取正文文本、表格和元数据，支持按页范围抽取与编码修复",
+  "count": 7,
+  "cases": [
+    {
+      "id": "c001",
+      "query": "帮我提取这个 PDF 里的文本和表格",
+      "difficulty": "easy",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c002",
+      "query": "extract text from pdf page 3",
+      "difficulty": "easy",
+      "tags": [
+        "docs",
+        "en"
+      ]
+    },
+    {
+      "id": "c003",
+      "query": "PDF 转文本，把第 5 页到第 8 页的内容抽出来",
+      "difficulty": "normal",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c004",
+      "query": "这个 PDF 是扫描件吗，能提取元数据吗",
+      "difficulty": "normal",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c005",
+      "query": "pdf parse tables into markdown",
+      "difficulty": "normal",
+      "tags": [
+        "docs",
+        "en"
+      ]
+    },
+    {
+      "id": "c006",
+      "query": "提取 PDF 里的文本",
+      "difficulty": "easy",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c007",
+      "query": "解析一份 80 页的 PDF，按页输出正文",
+      "difficulty": "hard",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    }
+  ]
+}

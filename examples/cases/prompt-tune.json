@@ -1,0 +1,34 @@
+{
+  "skill": "prompt-tune",
+  "description": "优化提示词：拆解角色/任务/约束/输出格式，给出可复用的提示词模板与评测用例",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c078",
+      "query": "帮我优化提示词，prompt 怎么写更好",
+      "difficulty": "easy",
+      "tags": [
+        "ai",
+        "zh"
+      ]
+    },
+    {
+      "id": "c079",
+      "query": "把这段 prompt 改成可复用的提示词模板",
+      "difficulty": "normal",
+      "tags": [
+        "ai",
+        "zh"
+      ]
+    },
+    {
+      "id": "c093",
+      "query": "这个 prompt 指令太长了，帮我精简成模板",
+      "difficulty": "hard",
+      "tags": [
+        "ai",
+        "zh"
+      ]
+    }
+  ]
+}

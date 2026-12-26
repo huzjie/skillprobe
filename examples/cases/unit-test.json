@@ -1,0 +1,34 @@
+{
+  "skill": "unit-test",
+  "description": "为函数或模块生成单元测试：边界值、异常路径、等价类划分与断言设计",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c048",
+      "query": "给这个函数写单测",
+      "difficulty": "easy",
+      "tags": [
+        "code",
+        "zh"
+      ]
+    },
+    {
+      "id": "c049",
+      "query": "write unit tests for this function",
+      "difficulty": "easy",
+      "tags": [
+        "code",
+        "en"
+      ]
+    },
+    {
+      "id": "c050",
+      "query": "边界条件怎么测，补一下测试用例",
+      "difficulty": "normal",
+      "tags": [
+        "code",
+        "zh"
+      ]
+    }
+  ]
+}

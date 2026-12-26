@@ -1,0 +1,98 @@
+{"id":"c001","query":"帮我提取这个 PDF 里的文本和表格","expected":"pdf-extract","difficulty":"easy","tags":["docs","zh"]}
+{"id":"c002","query":"extract text from pdf page 3","expected":"pdf-extract","difficulty":"easy","tags":["docs","en"]}
+{"id":"c003","query":"PDF 转文本，把第 5 页到第 8 页的内容抽出来","expected":"pdf-extract","difficulty":"normal","tags":["docs","zh"]}
+{"id":"c004","query":"这个 PDF 是扫描件吗，能提取元数据吗","expected":"pdf-extract","difficulty":"normal","tags":["docs","zh"]}
+{"id":"c005","query":"pdf parse tables into markdown","expected":"pdf-extract","difficulty":"normal","tags":["docs","en"]}
+{"id":"c006","query":"提取 PDF 里的文本","expected":"pdf-extract","difficulty":"easy","tags":["docs","zh"]}
+{"id":"c007","query":"解析一份 80 页的 PDF，按页输出正文","expected":"pdf-extract","difficulty":"hard","tags":["docs","zh"]}
+{"id":"c008","query":"这条 SQL 为什么慢，帮我看下执行计划","expected":"sql-optimize","difficulty":"easy","tags":["data","zh"]}
+{"id":"c009","query":"优化 sql 慢查询，给个索引建议","expected":"sql-optimize","difficulty":"easy","tags":["data","zh"]}
+{"id":"c010","query":"EXPLAIN 显示全表扫描，怎么改","expected":"sql-optimize","difficulty":"normal","tags":["data","zh"]}
+{"id":"c011","query":"subquery in where clause is slow, help rewrite","expected":"sql-optimize","difficulty":"normal","tags":["data","en"]}
+{"id":"c012","query":"为什么这条 join 这么慢，要不要加索引","expected":"sql-optimize","difficulty":"normal","tags":["data","zh"]}
+{"id":"c013","query":"sql 慢查询优化","expected":"sql-optimize","difficulty":"easy","tags":["data","zh"]}
+{"id":"c014","query":"对当前代码库做安全审计，重点查注入和越权","expected":"security-audit","difficulty":"easy","tags":["security","zh"]}
+{"id":"c015","query":"security audit my repository for vulnerabilities","expected":"security-audit","difficulty":"easy","tags":["security","en"]}
+{"id":"c016","query":"这个接口有没有 SQL 注入风险","expected":"security-audit","difficulty":"normal","tags":["security","zh"]}
+{"id":"c017","query":"检查代码里有没有敏感信息泄露","expected":"security-audit","difficulty":"normal","tags":["security","zh"]}
+{"id":"c018","query":"audit this codebase for auth bypass","expected":"security-audit","difficulty":"normal","tags":["security","en"]}
+{"id":"c019","query":"帮我给漏洞排个级：高危中危低危","expected":"security-audit","difficulty":"hard","tags":["security","zh"]}
+{"id":"c020","query":"翻译这段中文到英文，代码块不要动","expected":"translate","difficulty":"easy","tags":["writing","zh"]}
+{"id":"c021","query":"translate to english and keep markdown headings","expected":"translate","difficulty":"easy","tags":["writing","en"]}
+{"id":"c022","query":"中译英，附上术语对照表","expected":"translate","difficulty":"normal","tags":["writing","zh"]}
+{"id":"c023","query":"翻译这段文档，保留术语不变","expected":"translate","difficulty":"normal","tags":["writing","zh"]}
+{"id":"c024","query":"本地化 i18n 文案，翻译成英文","expected":"translate","difficulty":"normal","tags":["writing","zh"]}
+{"id":"c025","query":"清洗这份 CSV 数据，去重并填充缺失值","expected":"data-clean","difficulty":"easy","tags":["data","zh"]}
+{"id":"c026","query":"clean csv data, dedupe rows","expected":"data-clean","difficulty":"easy","tags":["data","en"]}
+{"id":"c027","query":"字段空值率很高，怎么处理缺失值","expected":"data-clean","difficulty":"normal","tags":["data","zh"]}
+{"id":"c028","query":"检测异常值并给阈值理由","expected":"data-clean","difficulty":"normal","tags":["data","zh"]}
+{"id":"c029","query":"先把字段画像做出来，再决定清洗策略","expected":"data-clean","difficulty":"hard","tags":["data","zh"]}
+{"id":"c030","query":"设计一个 REST API，订单资源要支持分页","expected":"api-design","difficulty":"easy","tags":["engineering","zh"]}
+{"id":"c031","query":"design rest api for user resources with cursor paging","expected":"api-design","difficulty":"easy","tags":["engineering","en"]}
+{"id":"c032","query":"给这些接口定错误码和版本策略","expected":"api-design","difficulty":"normal","tags":["engineering","zh"]}
+{"id":"c033","query":"写一份 OpenAPI 3.1 片段","expected":"api-design","difficulty":"normal","tags":["engineering","zh"]}
+{"id":"c034","query":"资源建模：订单、地址、支付的关系","expected":"api-design","difficulty":"hard","tags":["engineering","zh"]}
+{"id":"c035","query":"根据 git 提交生成发布说明","expected":"release-notes","difficulty":"easy","tags":["writing","zh"]}
+{"id":"c036","query":"release notes for v2.1, group by added/fixed/breaking","expected":"release-notes","difficulty":"easy","tags":["writing","en"]}
+{"id":"c037","query":"把这一周的 changelog 整理成分组说明","expected":"release-notes","difficulty":"normal","tags":["writing","zh"]}
+{"id":"c038","query":"写升级注意事项，突出破坏性变更","expected":"release-notes","difficulty":"normal","tags":["writing","zh"]}
+{"id":"c039","query":"版本发布说明要写对用户的影响，一句话一条","expected":"release-notes","difficulty":"hard","tags":["writing","zh"]}
+{"id":"c040","query":"生成 release notes，区分新增和修复","expected":"release-notes","difficulty":"normal","tags":["writing","zh"]}
+{"id": "c041", "query": "帮我评审这段代码有没有 bug", "expected": "code-review", "difficulty": "easy", "tags": ["code", "zh"]}
+{"id": "c042", "query": "review this pull request for edge cases", "expected": "code-review", "difficulty": "easy", "tags": ["code", "en"]}
+{"id": "c043", "query": "这个函数有什么问题，边界条件覆盖了吗", "expected": "code-review", "difficulty": "normal", "tags": ["code", "zh"]}
+{"id": "c044", "query": "做一次 code review，重点看风险和缺失测试", "expected": "code-review", "difficulty": "normal", "tags": ["code", "zh"]}
+{"id": "c045", "query": "总结这份文档的要点", "expected": "doc-summarize", "difficulty": "easy", "tags": ["docs", "zh"]}
+{"id": "c046", "query": "summarize this article with a short outline", "expected": "doc-summarize", "difficulty": "easy", "tags": ["docs", "en"]}
+{"id": "c047", "query": "把这篇长文按章节压缩成摘要", "expected": "doc-summarize", "difficulty": "normal", "tags": ["docs", "zh"]}
+{"id": "c048", "query": "给这个函数写单测", "expected": "unit-test", "difficulty": "easy", "tags": ["code", "zh"]}
+{"id": "c049", "query": "write unit tests for this function", "expected": "unit-test", "difficulty": "easy", "tags": ["code", "en"]}
+{"id": "c050", "query": "边界条件怎么测，补一下测试用例", "expected": "unit-test", "difficulty": "normal", "tags": ["code", "zh"]}
+{"id": "c051", "query": "帮我写个正则匹配邮箱地址", "expected": "regex-builder", "difficulty": "easy", "tags": ["code", "zh"]}
+{"id": "c052", "query": "build a regex for this pattern", "expected": "regex-builder", "difficulty": "easy", "tags": ["code", "en"]}
+{"id": "c053", "query": "这个正则什么意思，解释一下每个分组", "expected": "regex-builder", "difficulty": "normal", "tags": ["code", "zh"]}
+{"id": "c054", "query": "线上 500 了，看下日志怎么排查", "expected": "log-triage", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c055", "query": "triage this error log stack trace", "expected": "log-triage", "difficulty": "easy", "tags": ["ops", "en"]}
+{"id": "c056", "query": "分析下这个报错的堆栈，定位根因", "expected": "log-triage", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c057", "query": "写个数据库迁移脚本，加字段并回滚", "expected": "db-migrate", "difficulty": "easy", "tags": ["data", "zh"]}
+{"id": "c058", "query": "alter table 加字段，migration 怎么写", "expected": "db-migrate", "difficulty": "normal", "tags": ["data", "zh"]}
+{"id": "c059", "query": "数据迁移怎么做，要兼容旧版本回填", "expected": "db-migrate", "difficulty": "normal", "tags": ["data", "zh"]}
+{"id": "c060", "query": "pod 一直重启怎么办，用 kubectl 排查", "expected": "k8s-deploy", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c061", "query": "写个 k8s deployment yaml 和 service", "expected": "k8s-deploy", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c062", "query": "容器起不来，kubectl describe 看什么", "expected": "k8s-deploy", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c063", "query": "写个 Dockerfile，多阶段构建", "expected": "dockerfile", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c064", "query": "镜像太大怎么瘦身，优化 dockerfile", "expected": "dockerfile", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c065", "query": "optimize this dockerfile for layer cache", "expected": "dockerfile", "difficulty": "normal", "tags": ["ops", "en"]}
+{"id": "c066", "query": "git rebase 冲突怎么解", "expected": "git-workflow", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c067", "query": "怎么回滚提交，reset 还是 revert", "expected": "git-workflow", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c068", "query": "cherry-pick 怎么用，分支合并策略是什么", "expected": "git-workflow", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c069", "query": "程序太慢了怎么优化，性能剖析怎么做", "expected": "perf-profile", "difficulty": "easy", "tags": ["code", "zh"]}
+{"id": "c070", "query": "火焰图怎么看，怎么找热点函数", "expected": "perf-profile", "difficulty": "normal", "tags": ["code", "zh"]}
+{"id": "c071", "query": "profile this function and find the slow path", "expected": "perf-profile", "difficulty": "normal", "tags": ["code", "en"]}
+{"id": "c072", "query": "生成 openapi 文档，补全响应示例", "expected": "openapi-doc", "difficulty": "easy", "tags": ["docs", "zh"]}
+{"id": "c073", "query": "写个 swagger 描述，接口文档怎么生成", "expected": "openapi-doc", "difficulty": "normal", "tags": ["docs", "zh"]}
+{"id": "c074", "query": "写个 excel 公式统计汇总", "expected": "excel-formula", "difficulty": "easy", "tags": ["data", "zh"]}
+{"id": "c075", "query": "vlookup 怎么用，这个公式什么意思", "expected": "excel-formula", "difficulty": "normal", "tags": ["data", "zh"]}
+{"id": "c076", "query": "这个数据用什么图展示，画个折线图", "expected": "chart-viz", "difficulty": "easy", "tags": ["data", "zh"]}
+{"id": "c077", "query": "echarts 配置怎么写，图表怎么选", "expected": "chart-viz", "difficulty": "normal", "tags": ["data", "zh"]}
+{"id": "c078", "query": "帮我优化提示词，prompt 怎么写更好", "expected": "prompt-tune", "difficulty": "easy", "tags": ["ai", "zh"]}
+{"id": "c079", "query": "把这段 prompt 改成可复用的提示词模板", "expected": "prompt-tune", "difficulty": "normal", "tags": ["ai", "zh"]}
+{"id": "c080", "query": "写个 mcp server，定义 tool 的 schema", "expected": "mcp-server", "difficulty": "easy", "tags": ["ai", "zh"]}
+{"id": "c081", "query": "mcp tool 怎么定义入参和错误处理", "expected": "mcp-server", "difficulty": "normal", "tags": ["ai", "zh"]}
+{"id": "c082", "query": "写这次故障的复盘，区分根因和时间线", "expected": "incident-postmortem", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c083", "query": "incident postmortem 怎么写改进项", "expected": "incident-postmortem", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c084", "query": "排一下发布计划，灰度批次怎么安排", "expected": "release-plan", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c085", "query": "release plan 上线步骤和回滚点怎么写", "expected": "release-plan", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c086", "query": "怎么定 SLO，错误预算怎么算", "expected": "sla-slo", "difficulty": "easy", "tags": ["ops", "zh"]}
+{"id": "c087", "query": "SLA 怎么写，服务水平目标怎么定义", "expected": "sla-slo", "difficulty": "normal", "tags": ["ops", "zh"]}
+{"id": "c088", "query": "帮我设计表结构，数据建模怎么做", "expected": "data-modeling", "difficulty": "easy", "tags": ["data", "zh"]}
+{"id": "c089", "query": "ER 图怎么画，实体关系怎么建模", "expected": "data-modeling", "difficulty": "normal", "tags": ["data", "zh"]}
+{"id": "c090", "query": "这块接口文档的响应示例怎么补全", "expected": "openapi-doc", "difficulty": "hard", "tags": ["docs", "zh"]}
+{"id": "c091", "query": "excel 里用 sumifs 做多条件汇总怎么写", "expected": "excel-formula", "difficulty": "hard", "tags": ["data", "zh"]}
+{"id": "c092", "query": "折线图和柱状图分别适合什么数据", "expected": "chart-viz", "difficulty": "hard", "tags": ["data", "zh"]}
+{"id": "c093", "query": "这个 prompt 指令太长了，帮我精简成模板", "expected": "prompt-tune", "difficulty": "hard", "tags": ["ai", "zh"]}
+{"id": "c094", "query": "mcp 工具调用返回错误该怎么设计", "expected": "mcp-server", "difficulty": "hard", "tags": ["ai", "zh"]}
+{"id": "c095", "query": "复盘里怎么区分直接原因和根本原因", "expected": "incident-postmortem", "difficulty": "hard", "tags": ["ops", "zh"]}
+{"id": "c096", "query": "上线分几批放量，每批的回滚点怎么定", "expected": "release-plan", "difficulty": "hard", "tags": ["ops", "zh"]}
+{"id": "c097", "query": "错误预算用超了接下来该怎么处理", "expected": "sla-slo", "difficulty": "hard", "tags": ["ops", "zh"]}
+{"id": "c098", "query": "订单和支付是一对多还是多对多，表怎么设计", "expected": "data-modeling", "difficulty": "hard", "tags": ["data", "zh"]}

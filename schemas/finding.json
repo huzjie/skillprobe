@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/finding.json",
+  "title": "skillprobe 断言结果",
+  "type": "object",
+  "required": [
+    "case_id",
+    "rule_id",
+    "kind",
+    "ok"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "fail",
+        "warn",
+        "error"
+      ]
+    },
+    "expected": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actual": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

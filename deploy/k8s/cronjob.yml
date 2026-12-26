@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: skillprobe-nightly-gate
+  namespace: skillprobe
+  labels:
+    app.kubernetes.io/name: skillprobe
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: gate
+              image: skillprobe:1.0.0
+              args:
+                - gate
+                - --preset
+                - nightly
+                - --baseline
+                - baselines/v1.json
+                - --strict
+              env:
+                - name: SKILLPROBE_WORKSPACE
+                  value: /var/lib/skillprobe
+              volumeMounts:
+                - name: data
+                  mountPath: /var/lib/skillprobe
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: skillprobe-data

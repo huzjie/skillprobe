@@ -1,0 +1,5 @@
+{
+  "name": "example-09",
+  "note": "配置样例 9：可以直接改字段后当预设用",
+  "policy": {"min_pass_rate": 0.95, "allow_new_failures": false}
+}

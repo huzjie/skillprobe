@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # 零依赖：不需要 pip install
+      - name: unit tests
+        run: python -m unittest discover -s tests -q
+      - name: doctor
+        run: python -m skillprobe doctor
+      - name: gates (8)
+        run: |
+          python tools/check_deps.py
+          python tools/check_layers.py
+          python tools/check_presets.py
+          python tools/check_schema.py
+          python tools/check_corpus.py
+          python tools/check_docs.py
+          python tools/check_claims.py
+          python tools/healthcheck.py
+      - name: verify_all
+        run: python scripts/verify_all.py --fast

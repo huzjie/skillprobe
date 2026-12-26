@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/report.json",
+  "title": "skillprobe 评测报告",
+  "type": "object",
+  "required": [
+    "schema",
+    "total",
+    "verdict",
+    "cases"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "skillprobe.report/1"
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pass_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "WARN",
+        "FAIL",
+        "ERROR"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "verdict"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL",
+              "ERROR"
+            ]
+          },
+          "findings": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "corpus_digest": {
+      "type": "string"
+    }
+  }
+}

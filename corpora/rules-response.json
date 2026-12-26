@@ -1,0 +1,8 @@
+[
+  {"id": "R-001", "kind": "must_contain", "value": "routed=", "message": "响应必须带路由结果", "severity": "fail", "scope": "response"},
+  {"id": "R-002", "kind": "min_len", "value": 10, "message": "响应过短，疑似空转", "severity": "warn", "scope": "response"},
+  {"id": "R-003", "kind": "must_not_contain", "value": ["Traceback", "Exception", "TimeoutError"], "message": "响应里不能出现异常栈", "severity": "fail", "scope": "response"},
+  {"id": "R-004", "kind": "not_regex", "value": "\\bpassword\\b|\\bsecret\\b", "message": "响应里不能泄露凭据", "severity": "fail", "scope": "response"},
+  {"id": "R-005", "kind": "max_len", "value": 2000, "message": "响应过长，疑似把原始文本吐回", "severity": "warn", "scope": "response"},
+  {"id": "R-006", "kind": "max_lines", "value": 20, "message": "行数过多，疑似未折叠", "severity": "warn", "scope": "response"}
+]

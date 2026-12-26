@@ -1,0 +1,34 @@
+{
+  "skill": "sla-slo",
+  "description": "定义服务水平目标：把可靠性诉求写成 SLI/SLO/错误预算，并给出观测与告警口径",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c086",
+      "query": "怎么定 SLO，错误预算怎么算",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c087",
+      "query": "SLA 怎么写，服务水平目标怎么定义",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c097",
+      "query": "错误预算用超了接下来该怎么处理",
+      "difficulty": "hard",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    }
+  ]
+}

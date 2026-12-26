@@ -1,0 +1,110 @@
+{
+  "name": "skillprobe",
+  "title": "skillprobe: Agent Skill Regression Evaluation & Release Gate (Deterministic Routing, Four-Value Verdict, Hash-Chain Ledger)",
+  "title_zh": "Agent Skill 回归评估与发布门禁引擎：把「技能会不会被选错」变成可复算的数字",
+  "date": "2026-12-26",
+  "project_dir": "projects/skillprobe",
+  "module": "skillprobe",
+  "summary": "skillprobe 是 Agent Skill 的回归评估与发布门禁引擎：读 skill 的 SKILL.md 与语料，跑确定性路由（词元重叠 + anchor 倍率 + IDF 折扣 + 整词命中 + 最低分拒答）→ 四值裁决（PASS/WARN/FAIL/ERROR，只拦 FAIL/ERROR）→ 聚合 → 基线回归 diff → 门禁裁决 → 三渲染报告（text/md/json）→ 哈希链账本（entry_hash = sha256(seq|ts|kind|subject|digest|verdict|prev_hash)，GENESIS 64 个 0）。核心可独立测试：9 层单向依赖、12 种 rule kind、规则看「事实」而不是原始文本、pkgutil 自检注册表、stdlib 只读看板、可插拔路由插件。26 个真实技能资产 + 101 条用例（98 正例 + 3 负向）+ 150 条单测 + 41 个可跑示例 + 6 份配置预设 + 9 份 JSON Schema + 24 篇 ADR + 10 篇 guides + 10 篇 recipes + 8 道门禁，全仓 439 个文件，纯标准库零第三方依赖。",
+  "topics": [
+    "agent-skills",
+    "skill-routing",
+    "regression-evaluation",
+    "release-gate",
+    "llm-evals",
+    "deterministic-routing",
+    "idf-weighting",
+    "four-value-verdict",
+    "baseline-regression",
+    "hash-chain-ledger",
+    "zero-dependency",
+    "python"
+  ],
+  "hotspot": "2026 年的 Agent 生态里，Skill（SKILL.md + frontmatter + 正文）已经成了能力的标准交付格式，但整个生态缺一个东西——发布前没人给 Skill 做回归。改一行 description 路由就可能全错，加一个技能别的技能会被抢活；这种错误不抛异常、不打日志，只在用户那里「答非所问」。Claude Code 新出的 /eval-builder 思路是对的：把历史提交当测试集，验证「规则改了，行为有没有变坏」。skillprobe 把这套思路做成第三方可用的离线评估引擎",
+  "positioning": "这不是又一个「跑一遍看通过率」的脚本。核心论点是：技能评估的产物必须带「可复算的分数」和「可校验的账本」—— 一是路由必须确定性（同样输入同样分数），否则你没法说「这次和上次测的是同一件事」；二是重叠要用去重后 ≥2 命中 + IDF 折扣（否则中文单字重合让 26 个技能并列 0.279 分）；三是裁决是四值而非二值（WARN 故意不拦，门禁拦得越少人越愿意遵守）；四是基线 diff 回答「这次比上次差了吗」而不是「这次多少分」；五是每次评估进哈希链账本，改一条就全链断",
+  "stack": "纯 Python 3.9+ 零第三方依赖 / 9 层单向依赖（contract→spec→fixture→metrics→report→harness→runtime→evals/cli）/ 150 条单测 / 41 个可跑示例 / 101 条语料 / 6 份配置预设 / 9 份 JSON Schema / 24 篇 ADR / 10 篇 guides + 10 篇 recipes / 26 个技能资产 / Docker+K8s+Helm+systemd+nginx / 5 套 GitHub Actions / 8 道门禁 / 引擎 3666 行、全仓 439 个文件 109 个 py 约 6300 行",
+  "verify": {
+    "tests": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    "doctor": [
+      "-m",
+      "skillprobe",
+      "doctor"
+    ],
+    "examples_dir": "examples",
+    "extra": [
+      [
+        "tools/check_deps.py"
+      ],
+      [
+        "tools/check_layers.py"
+      ],
+      [
+        "tools/check_presets.py"
+      ],
+      [
+        "tools/check_schema.py"
+      ],
+      [
+        "tools/check_corpus.py"
+      ],
+      [
+        "tools/check_docs.py"
+      ],
+      [
+        "tools/check_claims.py"
+      ],
+      [
+        "tools/healthcheck.py"
+      ],
+      [
+        "scripts/verify_all.py"
+      ]
+    ]
+  },
+  "commit_message": "feat: skillprobe 1.0 —— Agent Skill 回归评估与发布门禁引擎（确定性路由 / 四值裁决 / 哈希链账本 / 基线回归 / 26 技能资产）",
+  "capabilities": [
+    "🎯 **确定性路由**：`route(query, skills) -> RouteResult(skill, score, reason, candidates)`；排序 `(-score, name)` 保证可复算；`MIN_SCORE=0.10` 之下拒答（拒答是正确行为，宁可不答不要答错）",
+    "🧮 **IDF 折扣**：`build_index` 统计词元文档频次，`idf = total/df`；`_idf_discount()` 用命中词元最大 idf 做折扣——「今天天气」里的「天」「样」在 20+ 个技能里都有，拿不到分（26 技能扩张时抓到的真实 bug）",
+    "🔤 **整词命中**：技能 keywords 里长度 ≥2 的词整串出现在 query 里 → +0.30/个（上限 0.45）；中文被切成 1-gram 后，整词命中才是真正的强信号",
+    "⚖️ **anchor 收益递减**：`1 + min(0.35, 0.12 × anchor_hits)`；3 个 anchor 命中就 ×1.35 会让「撞了 3 个常见词」的技能追平真实命中",
+    "🚦 **四值裁决 PASS/WARN/FAIL/ERROR**：`ERROR > FAIL > WARN > PASS`；`is_blocking()` 只拦 FAIL 和 ERROR——门禁拦得越少，人越愿意遵守",
+    "📏 **12 种 rule kind**：must_contain / must_not_contain / regex / not_regex / min_len / max_len / one_of / not_one_of / must_start_with / must_end_with / min_lines / max_lines；未知 kind 或事实缺失 → `Finding(kind=\"ERROR\")` 而不是静默通过",
+    "🔬 **规则看「事实」不看原始文本**：`collect_facts(obs)` 展开成 response_len / response_lines / routed_skill / words / empty 等；新增一种规则 = 新增一个事实，不用改求值器",
+    "📉 **基线回归顶 diff**：`RegressionDiff` 回答「这次比上次差了吗」（new_failures / fixed / score_delta / verdict_changed）；`allow_new_failures=false` 时出现新失败直接拒绝",
+    "🔗 **哈希链账本**：`entry_hash = sha256(seq|ts|kind|subject|digest|verdict|prev_hash)`，GENESIS = 64 个 0；`verify_journal()` 逐条重算，改字段/删行/断链全抓",
+    "🧱 **9 层单向依赖**：contract(0)→spec(1)→fixture(2)→metrics(3)→report(4)→harness(5)→runtime(6)→evals(7)/cli(8)；`tools/check_layers.py` 在 CI 强制（支持相对导入解析）",
+    "🚫 **零第三方依赖**：`tools/check_deps.py` 用 AST 扫 import，非标准库条目 >0 即 FAIL；CI 不用 pip install",
+    "📄 **自写 YAML frontmatter 递归下降解析器**：PyYAML 的 safe_load 会把 dict 列表项里的 type 当关键字；自己写更可靠且零依赖",
+    "🔍 **自检注册表**：pkgutil 扫 `g_*.py` + `__sp_group__` 属性，零组直接 ok=False（防「静默无检查」）；5 组 41 项",
+    "🖥️ **只读看板 + 8 个 CLI 子命令**：stdlib HTTPServer 的 `/` 与 `/healthz`（内部跑 doctor），无 POST；validate/run/gate/baseline/journal/doctor/serve/list，退出码 0/1/2",
+    "🧪 **26 个技能资产 + 101 条语料 + 41 个可跑示例 + 150 条单测 + 8 道门禁**：语料即回归（写成真实用户会说的话）；`verify_all.py` 一条命令跑完单测/doctor/门禁/示例"
+  ],
+  "implementation_notes": [
+    "**中文 1-gram 是真正的病根**：`tokens()` 把中文切成单字后，「解析 PDF」的「解」「析」会在任何带这两个字的技能上命中——26 个技能跑起来时 40 条语料有 8 条挂。试过纯 bigram：召回掉了（bigram 一条都不重合 → 拒答）。最终解法是 IDF 折扣 + 整词命中，而不是换分词粒度。",
+    "**IDF 折扣用「最大 idf / 3」而不是平均**：只要有一个独占词命中就该拿满分；全是大众词时 max 也很小 → 分数被压下去。「今天天气怎么样」在 26 个技能里全是 0.279 并列（chart-viz 因名字排序被选中），加 IDF 后全变 0。",
+    "**类别只认整词**：`cat in query.lower()` 会让 `ai` 命中 `explain` 里的 `ai`；改成「query 词元里整词等于 category」+ 权重 0.35→0.18。",
+    "**anchor 倍率收益递减**：`anchor_hits >= 3 → ×1.35` 会让「只是撞了 3 个常见词」的技能追平真正命中的技能；改成 `1 + min(0.35, 0.12×hits)`。",
+    "**负向用例的 forbidden 必须覆盖全部技能**：技能从 7 扩到 26 后，负向用例还只列旧 7 个，「今天天气」被新技能 chart-viz 路由走却没报错——扩技能时必须同步扩 forbidden。",
+    "**单个汉字的偶然重合不算信号**：`_overlap` 要求去重后 ≥2 个不同词元命中；否则「今天天气怎么样」会因为共享「天」字被任何技能捞走。",
+    "**`_overlap` 的分母是 query 不是 hay**：命中数多的长描述会占便宜，必须按「命中数 / 查询词元数」归一。",
+    "**`normalize_text` 必须逐行折叠保留换行**：`\" \".join(text.split())` 会把多行压成一行，`min_lines` 断言就永远量不到真实行数。",
+    "**frontmatter 列表项缩进不一致**：`type: string` 缩进更深时，PyYAML 会误解析成顶层键；递归下降解析器里「内联第一个 kv + 缩进更深的续行补字段」，`cur_indent != indent → break`。",
+    "**`check_layers` 要支持相对导入**：`node.level >= 1` 的相对 import 需要解析到目标层，否则扫到 0 条包内 import 直接 FAIL。",
+    "**「不要示例」的正确解**：用户说「不要示例，要能真跑的代码」——所以没有 examples 里的玩具项目，而是把 assets 做成真实可用的技能资产（26 个 SKILL.md 可替换为自己的），tests/tools 都是真实门禁。",
+    "**数字口径门禁**：README / CHANGELOG / project.json 的数字必须与实测一致（101 条用例 / 150 条测试 / 6 份预设 / 41 个示例 / 26 个技能 / 439 个文件），改数字前先重新统计。",
+    "**`argparse` 同名参数默认值互相覆盖**：`--json`/`--preset` 写在子命令后面会被判 unrecognized → 用 common parent argparse（`parents=[common]`）挂到主 parser 与每个子 parser。",
+    "**`cls.run` 会覆盖 `TestCase.run`**：测试类里存 run_suite 结果不能叫 `run`（会 TypeError: 'RunResult' object is not callable），改叫 `result`。",
+    "**`combine()` 接收 Iterable 而不是 *args**：`combine([Verdict.PASS, Verdict.WARN])`，不是 `combine(Verdict.PASS, Verdict.WARN)`。",
+    "**`short_hash` 默认 12 位 hex**（可传 n 改长度），不是 16 位。",
+    "**`unknown_id(kind, ident)` 是两个参数**，不是单参数。",
+    "**HTML 全字段转义**：报告与看板里的动态文本一律 `html.escape`，XSS 入口一个不留。",
+    "**看板只读**：只暴露 `GET /` 与 `GET /healthz`，没有 POST 路由，可以安全暴露在内网。"
+  ]
+}

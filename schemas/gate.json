@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/gate.json",
+  "title": "skillprobe 门禁结果",
+  "type": "object",
+  "required": [
+    "passed",
+    "reason"
+  ],
+  "properties": {
+    "passed": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "min_pass_rate": {
+      "type": "number"
+    }
+  }
+}

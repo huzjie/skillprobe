@@ -1,0 +1,34 @@
+{
+  "skill": "data-modeling",
+  "description": "数据建模：从需求抽实体关系，设计表结构、范式取舍与索引策略",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c088",
+      "query": "帮我设计表结构，数据建模怎么做",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c089",
+      "query": "ER 图怎么画，实体关系怎么建模",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c098",
+      "query": "订单和支付是一对多还是多对多，表怎么设计",
+      "difficulty": "hard",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    }
+  ]
+}

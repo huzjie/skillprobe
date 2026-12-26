@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/journal.json",
+  "title": "skillprobe 账本条目",
+  "type": "object",
+  "required": [
+    "seq",
+    "ts",
+    "kind",
+    "subject",
+    "digest",
+    "verdict",
+    "prev_hash",
+    "entry_hash"
+  ],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ts": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string"
+    },
+    "prev_hash": {
+      "type": "string"
+    },
+    "entry_hash": {
+      "type": "string"
+    }
+  }
+}

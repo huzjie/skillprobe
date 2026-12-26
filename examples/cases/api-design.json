@@ -1,0 +1,52 @@
+{
+  "skill": "api-design",
+  "description": "设计 REST API：资源建模、分页、错误码、版本化与 OpenAPI 描述",
+  "count": 5,
+  "cases": [
+    {
+      "id": "c030",
+      "query": "设计一个 REST API，订单资源要支持分页",
+      "difficulty": "easy",
+      "tags": [
+        "engineering",
+        "zh"
+      ]
+    },
+    {
+      "id": "c031",
+      "query": "design rest api for user resources with cursor paging",
+      "difficulty": "easy",
+      "tags": [
+        "engineering",
+        "en"
+      ]
+    },
+    {
+      "id": "c032",
+      "query": "给这些接口定错误码和版本策略",
+      "difficulty": "normal",
+      "tags": [
+        "engineering",
+        "zh"
+      ]
+    },
+    {
+      "id": "c033",
+      "query": "写一份 OpenAPI 3.1 片段",
+      "difficulty": "normal",
+      "tags": [
+        "engineering",
+        "zh"
+      ]
+    },
+    {
+      "id": "c034",
+      "query": "资源建模：订单、地址、支付的关系",
+      "difficulty": "hard",
+      "tags": [
+        "engineering",
+        "zh"
+      ]
+    }
+  ]
+}

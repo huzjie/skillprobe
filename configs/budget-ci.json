@@ -1,0 +1,5 @@
+{
+  "max_cases": 200,
+  "timeout_ms": 5000,
+  "note": "CI 流水线默认预算"
+}

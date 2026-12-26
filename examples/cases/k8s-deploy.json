@@ -1,0 +1,34 @@
+{
+  "skill": "k8s-deploy",
+  "description": "Kubernetes 部署排障与配置：写 Deployment/Service/Ingress 清单，排查 Pod 不启动",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c060",
+      "query": "pod 一直重启怎么办，用 kubectl 排查",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c061",
+      "query": "写个 k8s deployment yaml 和 service",
+      "difficulty": "easy",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    },
+    {
+      "id": "c062",
+      "query": "容器起不来，kubectl describe 看什么",
+      "difficulty": "normal",
+      "tags": [
+        "ops",
+        "zh"
+      ]
+    }
+  ]
+}

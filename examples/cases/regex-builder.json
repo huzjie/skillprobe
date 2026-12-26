@@ -1,0 +1,34 @@
+{
+  "skill": "regex-builder",
+  "description": "构造并解释正则表达式：给定样例串验证匹配与不匹配，解释每个分组的含义",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c051",
+      "query": "帮我写个正则匹配邮箱地址",
+      "difficulty": "easy",
+      "tags": [
+        "code",
+        "zh"
+      ]
+    },
+    {
+      "id": "c052",
+      "query": "build a regex for this pattern",
+      "difficulty": "easy",
+      "tags": [
+        "code",
+        "en"
+      ]
+    },
+    {
+      "id": "c053",
+      "query": "这个正则什么意思，解释一下每个分组",
+      "difficulty": "normal",
+      "tags": [
+        "code",
+        "zh"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "skill": "release-notes",
+  "description": "根据 git 提交与变更日志生成分组的发布说明，区分新增、修复与破坏性变更",
+  "count": 6,
+  "cases": [
+    {
+      "id": "c035",
+      "query": "根据 git 提交生成发布说明",
+      "difficulty": "easy",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c036",
+      "query": "release notes for v2.1, group by added/fixed/breaking",
+      "difficulty": "easy",
+      "tags": [
+        "writing",
+        "en"
+      ]
+    },
+    {
+      "id": "c037",
+      "query": "把这一周的 changelog 整理成分组说明",
+      "difficulty": "normal",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c038",
+      "query": "写升级注意事项，突出破坏性变更",
+      "difficulty": "normal",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c039",
+      "query": "版本发布说明要写对用户的影响，一句话一条",
+      "difficulty": "hard",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c040",
+      "query": "生成 release notes，区分新增和修复",
+      "difficulty": "normal",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    }
+  ]
+}

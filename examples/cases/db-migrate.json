@@ -1,0 +1,34 @@
+{
+  "skill": "db-migrate",
+  "description": "数据库结构变更与迁移：写迁移脚本、回滚方案、兼容旧版本的数据回填步骤",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c057",
+      "query": "写个数据库迁移脚本，加字段并回滚",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c058",
+      "query": "alter table 加字段，migration 怎么写",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c059",
+      "query": "数据迁移怎么做，要兼容旧版本回填",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    }
+  ]
+}

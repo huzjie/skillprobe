@@ -1,0 +1,34 @@
+{
+  "skill": "chart-viz",
+  "description": "数据可视化选型与实现：根据数据特征选 Chart.js/ECharts 图表、配色与可读性要点",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c076",
+      "query": "这个数据用什么图展示，画个折线图",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c077",
+      "query": "echarts 配置怎么写，图表怎么选",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c092",
+      "query": "折线图和柱状图分别适合什么数据",
+      "difficulty": "hard",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: skillprobe-assets
+  namespace: skillprobe
+  labels:
+    app.kubernetes.io/name: skillprobe
+data:
+  skills: |
+    # 以 ConfigMap 挂载占位；生产建议改为 GitOps 挂载仓库中的 skills/ 目录
+    see-repo-skills: "skills/*/SKILL.md"
+  corpora: |
+    cases: "corpora/cases.jsonl"
+    rules: "corpora/rules-response.json"

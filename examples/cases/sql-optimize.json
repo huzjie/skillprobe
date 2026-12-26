@@ -1,0 +1,61 @@
+{
+  "skill": "sql-optimize",
+  "description": "分析并优化 SQL 慢查询：读执行计划 EXPLAIN、给出索引建议、重写子查询",
+  "count": 6,
+  "cases": [
+    {
+      "id": "c008",
+      "query": "这条 SQL 为什么慢，帮我看下执行计划",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c009",
+      "query": "优化 sql 慢查询，给个索引建议",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c010",
+      "query": "EXPLAIN 显示全表扫描，怎么改",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c011",
+      "query": "subquery in where clause is slow, help rewrite",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "en"
+      ]
+    },
+    {
+      "id": "c012",
+      "query": "为什么这条 join 这么慢，要不要加索引",
+      "difficulty": "normal",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    },
+    {
+      "id": "c013",
+      "query": "sql 慢查询优化",
+      "difficulty": "easy",
+      "tags": [
+        "data",
+        "zh"
+      ]
+    }
+  ]
+}

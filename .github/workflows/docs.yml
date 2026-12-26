@@ -1,0 +1,23 @@
+name: docs
+
+on:
+  push:
+    paths:
+      - "docs/**"
+      - "README.md"
+  pull_request:
+    paths:
+      - "docs/**"
+
+jobs:
+  check-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: docs gate
+        run: python tools/check_docs.py
+      - name: claims gate
+        run: python tools/check_claims.py

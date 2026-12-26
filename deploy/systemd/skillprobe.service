@@ -1,0 +1,23 @@
+[Unit]
+Description=skillprobe Agent Skill evaluation gateway
+Documentation=https://github.com/huzjie/skillprobe
+After=network.target
+
+[Service]
+Type=simple
+User=skillprobe
+Group=skillprobe
+WorkingDirectory=/opt/skillprobe
+Environment=SKILLPROBE_WORKSPACE=/var/lib/skillprobe
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m skillprobe serve --port 8765 --workspace /var/lib/skillprobe
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/skillprobe
+
+[Install]
+WantedBy=multi-user.target

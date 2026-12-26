@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/rule.json",
+  "title": "skillprobe 断言规则",
+  "type": "object",
+  "required": ["id", "kind", "value"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "kind": {
+      "type": "string",
+      "enum": [
+        "must_contain", "must_not_contain", "regex", "not_regex",
+        "min_len", "max_len", "one_of", "not_one_of",
+        "must_start_with", "must_end_with", "min_lines", "max_lines"
+      ]
+    },
+    "value": {"type": ["string", "number", "array"]},
+    "message": {"type": "string"},
+    "severity": {"type": "string", "enum": ["fail", "warn", "error"]},
+    "scope": {"type": "string", "enum": ["response", "query", "routed"]}
+  }
+}

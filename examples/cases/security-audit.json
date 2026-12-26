@@ -1,0 +1,61 @@
+{
+  "skill": "security-audit",
+  "description": "对代码库做安全审计，识别注入、越权、敏感信息泄露并给出修复建议",
+  "count": 6,
+  "cases": [
+    {
+      "id": "c014",
+      "query": "对当前代码库做安全审计，重点查注入和越权",
+      "difficulty": "easy",
+      "tags": [
+        "security",
+        "zh"
+      ]
+    },
+    {
+      "id": "c015",
+      "query": "security audit my repository for vulnerabilities",
+      "difficulty": "easy",
+      "tags": [
+        "security",
+        "en"
+      ]
+    },
+    {
+      "id": "c016",
+      "query": "这个接口有没有 SQL 注入风险",
+      "difficulty": "normal",
+      "tags": [
+        "security",
+        "zh"
+      ]
+    },
+    {
+      "id": "c017",
+      "query": "检查代码里有没有敏感信息泄露",
+      "difficulty": "normal",
+      "tags": [
+        "security",
+        "zh"
+      ]
+    },
+    {
+      "id": "c018",
+      "query": "audit this codebase for auth bypass",
+      "difficulty": "normal",
+      "tags": [
+        "security",
+        "en"
+      ]
+    },
+    {
+      "id": "c019",
+      "query": "帮我给漏洞排个级：高危中危低危",
+      "difficulty": "hard",
+      "tags": [
+        "security",
+        "zh"
+      ]
+    }
+  ]
+}

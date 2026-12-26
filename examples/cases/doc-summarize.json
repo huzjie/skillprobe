@@ -1,0 +1,34 @@
+{
+  "skill": "doc-summarize",
+  "description": "长文档摘要与要点抽取：分节压缩、保留关键数字与结论，输出结构化大纲",
+  "count": 3,
+  "cases": [
+    {
+      "id": "c045",
+      "query": "总结这份文档的要点",
+      "difficulty": "easy",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    },
+    {
+      "id": "c046",
+      "query": "summarize this article with a short outline",
+      "difficulty": "easy",
+      "tags": [
+        "docs",
+        "en"
+      ]
+    },
+    {
+      "id": "c047",
+      "query": "把这篇长文按章节压缩成摘要",
+      "difficulty": "normal",
+      "tags": [
+        "docs",
+        "zh"
+      ]
+    }
+  ]
+}

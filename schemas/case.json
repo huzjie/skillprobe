@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huzjie/skillprobe/schemas/case.json",
+  "title": "skillprobe 评估用例",
+  "type": "object",
+  "required": ["id", "query"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "query": {"type": "string", "minLength": 1},
+    "expected": {"type": "string", "description": "期望路由到的技能名"},
+    "forbidden": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "不允许路由到的技能"
+    },
+    "difficulty": {"type": "string", "enum": ["easy", "normal", "hard"]},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "note": {"type": "string"}
+  }
+}

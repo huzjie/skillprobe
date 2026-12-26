@@ -1,0 +1,16 @@
+{
+  "name": "release",
+  "description": "发布档：基线对比 + 通过率 100% 才放行（技能要发版本）",
+  "skills": "skills",
+  "cases": "corpora/cases.jsonl",
+  "rules": "corpora/rules-response.json",
+  "policy": {
+    "min_pass_rate": 1.0,
+    "allow_new_failures": false,
+    "require_baseline": false,
+    "tolerance": 0.0
+  },
+  "journal": "data/journal.jsonl",
+  "out": "data/out",
+  "label": "release"
+}

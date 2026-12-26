@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillprobe"
+version = "1.0.0"
+description = "Agent Skill regression evaluation and release gate engine"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "skillprobe contributors" }]
+keywords = [
+  "agent-skills",
+  "skill-routing",
+  "regression-evaluation",
+  "release-gate",
+  "llm-evals",
+  "zero-dependency",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+skillprobe = "skillprobe.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/huzjie/skillprobe"
+Issues = "https://github.com/huzjie/skillprobe/issues"
+
+[tool.setuptools.packages.find]
+include = ["skillprobe*"]
+
+[tool.setuptools.package-data]
+skillprobe = ["*.json", "*.md"]

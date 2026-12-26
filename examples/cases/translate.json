@@ -1,0 +1,52 @@
+{
+  "skill": "translate",
+  "description": "中英互译，保留术语表与原始格式（代码块、Markdown 标题不翻译）",
+  "count": 5,
+  "cases": [
+    {
+      "id": "c020",
+      "query": "翻译这段中文到英文，代码块不要动",
+      "difficulty": "easy",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c021",
+      "query": "translate to english and keep markdown headings",
+      "difficulty": "easy",
+      "tags": [
+        "writing",
+        "en"
+      ]
+    },
+    {
+      "id": "c022",
+      "query": "中译英，附上术语对照表",
+      "difficulty": "normal",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c023",
+      "query": "翻译这段文档，保留术语不变",
+      "difficulty": "normal",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    },
+    {
+      "id": "c024",
+      "query": "本地化 i18n 文案，翻译成英文",
+      "difficulty": "normal",
+      "tags": [
+        "writing",
+        "zh"
+      ]
+    }
+  ]
+}
